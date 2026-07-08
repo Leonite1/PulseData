@@ -1,0 +1,28 @@
+{
+  "model": "Ridge Linear Regression",
+  "mae": 6.1826,
+  "mse": 66.2071,
+  "rmse": 8.1368,
+  "r2": 0.9162,
+  "mape": 8.6804,
+  "candidate_models": {
+    "Ridge Linear Regression": {
+      "mae": 6.1826,
+      "mse": 66.2071,
+      "rmse": 8.1368,
+      "r2": 0.9162,
+      "mape": 8.6804
+    },
+    "Gradient Boosting Regressor": {
+      "mae": 6.4231,
+      "mse": 70.2996,
+      "rmse": 8.3845,
+      "r2": 0.911,
+      "mape": 9.1663
+    }
+  },
+  "train_rows": 19880,
+  "test_rows": 4970,
+  "feature_count": 86,
+  "dataset_rows_after_engineering": 24850
+}

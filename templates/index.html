@@ -1,0 +1,643 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseData</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/pulsedata-logo.svg') }}?v=theme-328" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/leaflet.css') }}?v=theme-328" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=theme-328" />
+  <script src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}?v=theme-328"></script>
+</head>
+<body data-active-section="landingSection" data-authenticated="false">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand-block">
+        <span class="brand-mark">
+          <img src="{{ url_for('static', filename='images/pulsedata-logo.svg') }}" alt="PulseData logo" />
+        </span>
+        <div>
+          <h2 class="logo">PulseData</h2>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-btn active" data-section="landingSection">
+          <svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 11.5 12 4l9 7.5"></path>
+            <path d="M5 10v10h14V10"></path>
+            <path d="M9 20v-6h6v6"></path>
+          </svg>
+          <span>Home</span>
+        </button>
+        <button class="nav-btn" data-section="overviewSection">
+          <svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24">
+            <rect x="4" y="4" width="6" height="6"></rect>
+            <rect x="14" y="4" width="6" height="6"></rect>
+            <rect x="4" y="14" width="6" height="6"></rect>
+            <rect x="14" y="14" width="6" height="6"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-btn" data-section="rankingSection">
+          <svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M4 17l6-6 4 4 6-8"></path>
+            <path d="M15 7h5v5"></path>
+          </svg>
+          <span>Top Products</span>
+        </button>
+        <button class="nav-btn" data-section="insightsSection">
+          <svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M7 3h7l4 4v14H7z"></path>
+            <path d="M14 3v5h5"></path>
+            <path d="M10 13h6"></path>
+            <path d="M10 17h4"></path>
+          </svg>
+          <span>Insights</span>
+        </button>
+        <button class="nav-btn" data-section="suggestionsSection">
+          <svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M12 3l1.7 5.2L19 10l-5.3 1.8L12 17l-1.7-5.2L5 10l5.3-1.8z"></path>
+            <path d="M18 16l.7 2.1L21 19l-2.3.9L18 22l-.7-2.1L15 19l2.3-.9z"></path>
+          </svg>
+          <span>Suggestions</span>
+        </button>
+        <button class="nav-btn" data-section="activitySection" hidden>
+          <svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M5 4h14v16H5z"></path>
+            <path d="M9 8h6"></path>
+            <path d="M9 12h6"></path>
+            <path d="M9 16h4"></path>
+          </svg>
+          <span>Activity Log</span>
+        </button>
+        <button class="nav-btn" data-section="settingsSection">
+          <svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"></path>
+            <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 0 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1A2 2 0 0 1 4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1A2 2 0 0 1 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.6V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1A2 2 0 0 1 19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.1a2 2 0 0 1 0 4H21a1.7 1.7 0 0 0-1.6 1z"></path>
+          </svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <nav class="landing-navbar public-navbar" aria-label="Public navigation">
+        <div class="landing-nav-menu">
+          <button id="publicHomeNavBtn" class="landing-nav-link active" type="button" data-landing-target="landingSection">Home</button>
+          <button id="publicExploreNavBtn" class="landing-nav-link" type="button" data-landing-target="overviewSection">Explore</button>
+          <button id="publicTopProductsNavBtn" class="landing-nav-link" type="button" data-landing-target="rankingSection">Top Products</button>
+        </div>
+        <div class="landing-nav-auth">
+          <button class="landing-nav-link" type="button" data-auth-open="login">Log In</button>
+          <button type="button" data-auth-open="signup">Sign Up</button>
+        </div>
+      </nav>
+
+      <header class="page-header">
+        <div class="account-manage-topbar" id="accountManageTopbar" hidden>
+          <button id="backToSettingsBtn" class="secondary-btn back-settings-btn" type="button">&larr; Back</button>
+        </div>
+        <div class="security-profile" id="headerAccountProfile">
+          <span id="activeRoleBadge">Viewer</span>
+          <button id="accountNameValue" class="account-name-button" type="button">Guest viewer</button>
+          <small id="accountAccessDetail">Read-only access until you log in.</small>
+          <div class="auth-actions">
+            <button id="openLoginBtn" class="secondary-btn" type="button">Log In</button>
+            <button id="openSignupBtn" type="button">Sign Up</button>
+            <button id="logoutBtn" class="secondary-btn" type="button" hidden>Log Out</button>
+          </div>
+          <div class="profile-menu" id="profileMenu" hidden>
+            <button id="profileManageAccountBtn" type="button">Manage account</button>
+            <button id="profileLogoutBtn" type="button">Log Out</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="filter-card horizontal-filter-card">
+        <div class="filter-field">
+          <label for="countryFilter">Country</label>
+          <select id="countryFilter"></select>
+        </div>
+
+        <div class="filter-field">
+          <label for="industryFilter">Category</label>
+          <select id="industryFilter"></select>
+        </div>
+
+        <div class="filter-field product-filter-field">
+          <label for="productFilter">Product</label>
+          <select id="productFilter"></select>
+        </div>
+
+        <div class="filter-field">
+          <label for="timeWindowFilter">Time</label>
+          <select id="timeWindowFilter"></select>
+        </div>
+
+        <div class="filter-actions">
+          <button id="applyFiltersBtn" type="button">Filter</button>
+          <button id="resetFiltersBtn" class="secondary-btn" type="button">Reset</button>
+        </div>
+      </div>
+
+      <div class="filter-summary" id="filterSummary"></div>
+
+      <section id="landingSection" class="page-section active">
+        <div class="landing-hero">
+          <img src="{{ url_for('static', filename='images/market-intelligence-banner.png') }}" alt="Futuristic analytics workspace" />
+          <div class="landing-hero-overlay">
+            <div class="landing-photo-logo">
+              <img src="{{ url_for('static', filename='images/pulsedata-logo.svg') }}" alt="PulseData logo" />
+              <span>PulseData</span>
+            </div>
+            <div class="landing-copy">
+              <h1>Discover sales signals before they become obvious.</h1>
+              <p>Explore product performance, market concentration, country demand, category movement, and prediction signals from one focused analytics workspace.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="landing-signal-grid">
+          <div class="landing-signal">
+            <span>Sales pulse</span>
+            <strong>Filtered revenue, daily sales, and concentration signals.</strong>
+            <button class="secondary-btn" type="button" data-landing-target="overviewSection">Explore</button>
+          </div>
+          <div class="landing-signal">
+            <span>Product ranking</span>
+            <strong>Top products with export options for CSV, JSON, and PDF.</strong>
+            <button class="secondary-btn" type="button" data-landing-target="rankingSection">Check Ranking</button>
+          </div>
+          <div class="landing-signal">
+            <span>Account access</span>
+            <strong>Sign up to manage your profile and unlock protected actions.</strong>
+            <button type="button" data-auth-open="signup">Create Account</button>
+          </div>
+        </div>
+
+      </section>
+
+      <section id="overviewSection" class="page-section">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Total Sales</span>
+            <span class="stat-value" id="totalSalesValue">-</span>
+          </div>
+          <div class="stat-card" id="totalProductsCard">
+            <span class="stat-label">Number of Products</span>
+            <span class="stat-value" id="totalProductsValue">-</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Average Daily Sales</span>
+            <span class="stat-value" id="avgDailySalesValue">-</span>
+          </div>
+          <div class="stat-card stat-card-accent">
+            <span class="stat-label">Sales Concentration</span>
+            <span class="stat-value" id="salesConcentrationKpiValue">-</span>
+            <small id="salesConcentrationKpiDetail">Top product share</small>
+          </div>
+        </div>
+
+        <div class="dashboard-summary-grid">
+          <div class="dashboard-summary-card" id="leadingProductCard">
+            <span class="insight-label">Leading product</span>
+            <strong id="leadingProductValue">-</strong>
+            <small id="concentrationRiskDetail">-</small>
+          </div>
+          <div class="dashboard-summary-card" id="avgPerProductCard">
+            <span class="insight-label">Average per product</span>
+            <strong id="avgPerProductValue">-</strong>
+            <small>Selected sales divided by product count</small>
+          </div>
+        </div>
+
+        <div class="dashboard-visual-grid dashboard-decision-grid">
+          <div class="card dashboard-brief-card">
+            <div class="section-head compact">
+              <h2>Decision Cue</h2>
+            <span class="panel-tag" id="concentrationRiskValue">-</span>
+          </div>
+          <strong id="concentrationRiskTitle">-</strong>
+          <div class="risk-checklist" id="riskChecklist"></div>
+        </div>
+      </div>
+
+        <div class="card trend-card dashboard-trend-card" id="dashboardTrendCard">
+          <div class="chart-title-center">
+            <h2>Sales Analysis and Prediction</h2>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="productTrendChart"></canvas>
+            <div class="trend-fallback-chart" id="trendFallbackChart" hidden></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="rankingSection" class="page-section">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h2 id="topProductsTitle">Top Products</h2>
+            </div>
+            <div class="table-tools">
+              <input id="productSearchInput" type="search" placeholder="Search product" />
+              <select id="exportFormatSelect" aria-label="Export format">
+                <option value="csv">CSV</option>
+                <option value="json">JSON</option>
+                <option value="pdf">PDF</option>
+              </select>
+              <button id="exportCsvBtn" class="secondary-btn" type="button">Export File</button>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Product</th>
+                  <th>Total Sales</th>
+                  <th>Avg Sales</th>
+                  <th>Total Visits</th>
+                  <th>Mentions</th>
+                  <th>Search Interest</th>
+                </tr>
+              </thead>
+              <tbody id="topProductsTableBody"></tbody>
+            </table>
+          </div>
+          <div class="ranking-more-actions">
+            <button id="seeMoreProductsBtn" class="secondary-btn" type="button">See More</button>
+          </div>
+          <div class="other-products-panel" id="otherProductsPanel" hidden>
+            <div class="mini-section-head">
+              <span>Other products</span>
+            </div>
+            <div class="other-products-grid" id="otherProductsGrid"></div>
+          </div>
+          <div class="product-detail-panel" id="productDetailPanel" hidden>
+            <div>
+              <span class="insight-label">Selected product</span>
+              <strong id="selectedProductName">-</strong>
+            </div>
+            <div class="product-detail-stats">
+              <div>
+                <span>Recent signal</span>
+                <strong id="selectedProductSignal">-</strong>
+              </div>
+              <div>
+                <span>Recent change</span>
+                <strong id="selectedProductChange">-</strong>
+              </div>
+              <div>
+                <span>Forecast view</span>
+                <strong id="selectedProductForecast">-</strong>
+              </div>
+              <div>
+                <span>Market rank</span>
+                <strong id="selectedProductRank">-</strong>
+              </div>
+            </div>
+            <p class="product-detail-readout" id="selectedProductReadout">Choose a product to see its sales signal.</p>
+            <button id="openSelectedProductChartBtn" class="secondary-btn" type="button">Open Chart</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="insightsSection" class="page-section">
+        <div class="card">
+          <div class="country-map-card" id="countryMapCard">
+            <div class="diagram-head">
+              <span hidden></span>
+              <strong id="countryMapTitle" hidden></strong>
+            </div>
+            <div class="country-map-layout">
+              <div class="country-map-visual" id="countryMapVisual" aria-label="Selected country map"></div>
+              <div class="insight-map-summary">
+                <div class="country-map-legend" id="countryMapLegend"></div>
+                <div class="brief-card prime">
+                  <span class="insight-label">Market sales</span>
+                  <strong id="executiveReadValue">-</strong>
+                  <small id="executiveReadDetail">-</small>
+                </div>
+                <div class="brief-card">
+                  <span class="insight-label">Top product</span>
+                  <strong id="briefLeaderValue">-</strong>
+                  <small id="briefLeaderDetail">-</small>
+                </div>
+                <div class="brief-card">
+                  <span class="insight-label">Products</span>
+                  <strong id="briefBreadthValue">-</strong>
+                  <small id="briefBreadthDetail">-</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="report-access-panel" id="reportAccessPanel">
+            <button id="viewDetailedReportBtn" class="secondary-btn" type="button">See More</button>
+          </div>
+
+          <div class="insight-details-panel" id="insightDetailsPanel" hidden>
+            <div class="report-diagram-grid" id="reportDiagramGrid"></div>
+
+            <div class="detailed-report-card" id="dailySalesReportCard" hidden>
+              <div class="diagram-head">
+                <span>Daily sales</span>
+              </div>
+              <div class="diagram-wrap">
+                <canvas id="dailySalesReportChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section id="suggestionsSection" class="page-section">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h2>Suggestions</h2>
+            </div>
+          </div>
+
+          <div class="budget-plan-panel" id="budgetPlanPanel">
+            <div class="budget-plan-main">
+              <span class="insight-label">Recommended budget</span>
+              <strong id="budgetPlanValue">-</strong>
+              <small id="budgetPlanDetail">-</small>
+            </div>
+            <div class="budget-plan-stats">
+              <div>
+                <span>Current spend</span>
+                <strong id="currentSpendValue">-</strong>
+              </div>
+              <div>
+                <span>Change needed</span>
+                <strong id="budgetDeltaValue">-</strong>
+              </div>
+              <div>
+                <span>Profit margin</span>
+                <strong id="budgetMarginValue">-</strong>
+              </div>
+              <div>
+                <span>Ad recommendation</span>
+                <strong id="budgetEfficiencyValue">-</strong>
+              </div>
+              <div>
+                <span>Confidence</span>
+                <strong id="optimizationConfidence">-</strong>
+              </div>
+              <div>
+                <span>Risk</span>
+                <strong id="optimizationRisk">-</strong>
+              </div>
+              <div>
+                <span>Momentum</span>
+                <strong id="optimizationMomentum">-</strong>
+              </div>
+              <div>
+                <span>Opportunity</span>
+                <strong id="optimizationOpportunity">-</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="ad-simulator-panel" id="adSimulatorPanel">
+            <div class="ad-simulator-copy">
+              <span class="insight-label">Profit-based ad plan</span>
+              <strong id="adSimulatorVerdict">-</strong>
+              <div class="simulator-control">
+                <label for="adSpendLiftInput">Test ad spend increase</label>
+                <input id="adSpendLiftInput" type="range" min="0" max="50" step="1" value="0" />
+                <strong id="adSpendLiftValue">0%</strong>
+              </div>
+              <div class="simulator-metrics">
+                <div>
+                  <span>Net profit</span>
+                  <strong id="simulatedProfitValue">-</strong>
+                </div>
+                <div>
+                  <span>Profit change</span>
+                  <strong id="simulatedRoiValue">-</strong>
+                </div>
+                <div>
+                  <span>Stock</span>
+                  <strong id="simulatedStockValue">-</strong>
+                </div>
+              </div>
+            </div>
+            <div class="simulator-chart-wrap">
+              <div class="mini-section-head">
+                <span>Profit</span>
+                <strong id="selectedProfitCurveValue">Final net profit after ads</strong>
+              </div>
+              <canvas id="adSpendSimulatorChart"></canvas>
+              <div class="profit-plan-bars" id="adSpendFallbackChart"></div>
+            </div>
+          </div>
+
+          <div class="optimization-detail-grid">
+            <details class="why-panel" id="whyRecommendationPanel" open>
+              <summary>Recommended action</summary>
+              <div id="whyRecommendationList"></div>
+            </details>
+          </div>
+
+          <div class="forecast-section">
+            <div class="mini-section-head">
+              <span>Forecast</span>
+              <strong>7, 30, and 60 day outlook</strong>
+            </div>
+            <div class="forecast-cards" id="optimizationForecastCards"></div>
+          </div>
+
+        </div>
+      </section>
+
+      <section id="settingsSection" class="page-section">
+        <div class="card">
+          <div class="section-head" id="settingsHeader">
+            <div>
+              <h2 id="settingsTitle">Settings</h2>
+            </div>
+          </div>
+
+          <div class="settings-main-view" id="settingsMainView">
+            <div class="settings-grid">
+              <div class="settings-card">
+              <strong class="settings-card-title-center">Theme</strong>
+              <div class="setting-option-row" role="group" aria-label="Theme">
+                <button class="setting-pill active" id="darkThemeBtn" type="button">Dark</button>
+                <button class="setting-pill" id="lightThemeBtn" type="button">Light</button>
+              </div>
+            </div>
+
+              <div class="settings-card">
+              <strong>Currency</strong>
+              <select id="currencySelect" class="settings-select">
+                <option value="EUR">Euro (&euro;) - Kosovo / Montenegro</option>
+                <option value="ALL">Albanian Lek (ALL) - Albania</option>
+                <option value="RSD">Serbian Dinar (RSD) - Serbia</option>
+                <option value="MKD">Macedonian Denar (MKD) - North Macedonia</option>
+              </select>
+            </div>
+
+              <div class="account-entry-card">
+                <button id="openAccountSettingsBtn" class="secondary-btn settings-command-btn" type="button">Manage Account</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="account-manage-view" id="accountManageView" hidden>
+            <div class="account-info-panel" id="accountInfoPanel" hidden>
+              <div>
+                <span class="settings-mini-title">Account info</span>
+                <span class="panel-tag" id="accountInfoRole">Viewer</span>
+                <strong id="accountInfoName">-</strong>
+                <small id="accountInfoEmail">-</small>
+              </div>
+              <div class="account-info-actions">
+                <button id="accountLogoutBtn" class="secondary-btn" type="button">Log Out</button>
+              </div>
+            </div>
+
+            <div class="account-action-list" id="accountSettingsControls" role="group" aria-label="Account actions">
+              <div class="account-action-item">
+                <button class="account-action-option" type="button" data-account-action="name">Change name</button>
+                <div class="account-settings-form" data-account-form="name" hidden>
+                  <input id="accountNameInput" type="text" placeholder="Display name" autocomplete="name" />
+                  <small class="field-error" id="accountNameError"></small>
+                  <button id="updateAccountNameBtn" type="button">Update Name</button>
+                </div>
+              </div>
+
+              <div class="account-action-item">
+                <button class="account-action-option" type="button" data-account-action="password">Change password</button>
+                <div class="account-settings-form" data-account-form="password" hidden>
+                  <input id="currentPasswordInput" type="password" placeholder="Current password" autocomplete="current-password" />
+                  <small class="field-error" id="currentPasswordError"></small>
+                  <input id="newPasswordInput" type="password" placeholder="New password" autocomplete="new-password" />
+                  <small class="field-error" id="newPasswordError"></small>
+                  <input id="confirmNewPasswordInput" type="password" placeholder="Confirm new password" autocomplete="new-password" />
+                  <small class="field-error" id="confirmNewPasswordError"></small>
+                  <button id="changePasswordBtn" type="button">Update Password</button>
+                </div>
+              </div>
+
+              <div class="account-action-item">
+                <button class="account-action-option danger-option" type="button" data-account-action="delete">Delete account</button>
+                <div class="account-settings-form danger-zone" data-account-form="delete" hidden>
+                  <p>Remove this account and return to Viewer access.</p>
+                  <input id="deletePasswordInput" type="password" placeholder="Confirm password" autocomplete="current-password" />
+                  <small class="field-error" id="deletePasswordError"></small>
+                  <button id="deleteAccountBtn" class="danger-btn" type="button">Delete Account</button>
+                </div>
+              </div>
+            </div>
+
+              <p class="auth-message" id="accountSettingsMessage"></p>
+            </div>
+        </div>
+      </section>
+
+      <section id="activitySection" class="page-section" hidden>
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h2>Activity Log</h2>
+            </div>
+          </div>
+
+          <div class="security-command-grid">
+            <div class="security-command-card prime">
+              <span class="insight-label">Current access</span>
+              <strong id="activityRoleValue">Admin</strong>
+              <small id="activityRoleDetail"></small>
+            </div>
+            <div class="security-command-card">
+              <span class="insight-label">Exports</span>
+              <strong id="activityExportValue">Allowed</strong>
+              <small id="activityExportDetail"></small>
+            </div>
+            <div class="security-command-card">
+              <span class="insight-label">Reports</span>
+              <strong id="activityReportValue">Detailed</strong>
+              <small id="activityReportDetail"></small>
+            </div>
+          </div>
+
+          <div class="activity-tools">
+            <button id="clearActivityBtn" class="secondary-btn" type="button">Clear All</button>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="activity-table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>User</th>
+                  <th>Role</th>
+                  <th>Action</th>
+                  <th>Section</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody id="activityTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="auth-modal" id="authModal" hidden>
+    <div class="auth-dialog">
+      <button id="closeAuthBtn" class="secondary-btn icon-close-btn" type="button" aria-label="Close login window">X</button>
+      <div class="section-head compact">
+        <div>
+          <h2 id="authTitle">Log In</h2>
+        </div>
+      </div>
+
+      <div class="auth-mode-tabs">
+        <button id="loginModeBtn" type="button">Log In</button>
+        <button id="signupModeBtn" class="secondary-btn" type="button">Sign Up</button>
+      </div>
+
+      <div class="auth-field" id="nameField">
+        <label for="authNameInput">Name</label>
+        <input id="authNameInput" type="text" placeholder="Your name" />
+        <small class="field-error" id="authNameError"></small>
+      </div>
+
+      <div class="auth-field">
+        <label for="authEmailInput">Email</label>
+        <input id="authEmailInput" type="email" placeholder="admin@example.com" />
+        <small class="field-error" id="authEmailError"></small>
+      </div>
+
+      <div class="auth-field">
+        <label for="authPasswordInput">Password</label>
+        <input id="authPasswordInput" type="password" placeholder="Password" />
+        <small class="field-error" id="authPasswordError"></small>
+      </div>
+
+      <div class="auth-field" id="confirmPasswordField" hidden>
+        <label for="authConfirmPasswordInput">Confirm Password</label>
+        <input id="authConfirmPasswordInput" type="password" placeholder="Confirm password" />
+        <small class="field-error" id="authConfirmPasswordError"></small>
+      </div>
+
+      <p class="auth-message" id="authMessage"></p>
+
+      <button id="submitAuthBtn" type="button">Log In</button>
+      <p class="auth-hint">Demo accounts: admin@demo.com / admin123, analyst@demo.com / analyst123</p>
+    </div>
+  </div>
+  
+
+  <script src="{{ url_for('static', filename='vendor/leaflet.js') }}?v=theme-328"></script>
+  <script src="{{ url_for('static', filename='app.js') }}?v=theme-328"></script>
+</body>
+</html>
